@@ -10,7 +10,7 @@ export default function ArticleLibrary() {
   const [selected,setSelected]=useState(1);
   const list=useMemo(()=>articles.filter(a=>{
     const group=sections.find(s=>a.number>=s.start && a.number<=s.end);
-    return `${a.number} ${a.title} ${a.explanation??""}`.toLowerCase().includes(query.toLowerCase()) && (section==="all" || group?.id===section);
+    return `${a.number} ${a.title} ${a.text} ${a.explanation??""}`.toLowerCase().includes(query.toLowerCase()) && (section==="all" || group?.id===section);
   }),[query,section]);
   const current=articles.find(a=>a.number===selected)!;
 
